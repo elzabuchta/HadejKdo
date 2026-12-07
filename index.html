@@ -1,4 +1,4 @@
-Warning: fileText was declared with const; use let for reassignable variables.
+Warning: fs8 was declared with const; use let for reassignable variables.
 <!doctype html>
 <html lang="cs">
   <head>
@@ -7,6 +7,17 @@ Warning: fileText was declared with const; use let for reassignable variables.
     <meta name="theme-color" content="#7043d8" />
     <title>Hádej kdo? — první prototyp</title>
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      .avatar .hair-side { position:absolute; z-index:1; top:19px; width:15px; height:18px; background:var(--hair); }
+      .avatar .hair-left { left:0; border-radius:0 0 7px 0; }
+      .avatar .hair-right { right:0; border-radius:0 0 0 7px; }
+      .avatar.hair-medium .hair-side { height:43px; }
+      .avatar.hair-long .hair-side { height:57px; }
+      .avatar:not(.glasses) .eyes { background:var(--eye-color); box-shadow:31px 0 var(--eye-color); }
+      .answer-result { display:flex; flex-direction:column; gap:.6rem; margin:1.6rem auto 0; padding:1.3rem; max-width:370px; border-radius:16px; background:#f0ecfb; }
+      .answer-result.hidden { display:none; }
+      .answer-result strong { color:#5331aa; font-size:2rem; }
+    </style>
   </head>
   <body>
     <main class="app-shell">
@@ -49,15 +60,32 @@ Warning: fileText was declared with const; use let for reassignable variables.
             <div class="instruction"><span>1</span><p><strong>Vyber otázku.</strong><br />Ptej se pouze na jednu vlastnost najednou.</p></div>
             <label for="questionSelect">Tvoje otázka</label>
             <select id="questionSelect">
-              <option value="hair">Má postava tmavé vlasy?</option>
-              <option value="glasses">Má postava brýle?</option>
-              <option value="earrings">Má postava náušnice?</option>
-              <option value="beard">Má postava vousy?</option>
-              <option value="accessory">Má nějaký doplněk?</option>
-              <option value="skin">Má tmavší odstín pleti?</option>
+              <optgroup label="Délka vlasů">
+                <option value="shortHair">Má krátké vlasy?</option>
+                <option value="mediumHair">Má vlasy po ramena?</option>
+                <option value="longHair">Má dlouhé vlasy?</option>
+              </optgroup>
+              <optgroup label="Barva vlasů">
+                <option value="blackHair">Má černé vlasy?</option>
+                <option value="brownHair">Má hnědé vlasy?</option>
+                <option value="blondeHair">Má blond vlasy?</option>
+                <option value="redHair">Má zrzavé vlasy?</option>
+              </optgroup>
+              <optgroup label="Ostatní vlastnosti">
+                <option value="lightSkin">Má světlý odstín pleti?</option>
+                <option value="mediumSkin">Má střední odstín pleti?</option>
+                <option value="darkSkin">Má tmavší odstín pleti?</option>
+                <option value="jewelry">Nosí šperky nebo náušnice?</option>
+                <option value="beard">Má vousy?</option>
+                <option value="brownEyes">Má hnědé oči?</option>
+                <option value="blueEyes">Má modré oči?</option>
+                <option value="greenEyes">Má zelené oči?</option>
+                <option value="grayEyes">Má šedé oči?</option>
+                <option value="glasses">Nosí brýle?</option>
+              </optgroup>
             </select>
             <button class="secondary-button" id="askButton" type="button">Zeptat se hráče 1</button>
-            <div class="instruction"><span>2</span><p><strong>Zaklop karty.</strong><br />Klikni na postavu, která už nemůže být správně.</p></div>
+            <div class="instruction"><span>2</span><p><strong>Odpověď zaklapne karty.</strong><br />Nesouhlasící postavy se vyřadí samy. Další můžeš zaklapnout kliknutím.</p></div>
             <button class="guess-button" id="guessButton" type="button">Chci hádat jméno</button>
           </aside>
           <div class="board-wrap"><div class="character-grid game-grid" id="boardGrid" aria-live="polite"></div></div>
@@ -65,7 +93,7 @@ Warning: fileText was declared with const; use let for reassignable variables.
       </section>
 
       <section class="screen answer-screen" id="answerScreen" aria-labelledby="answerTitle">
-        <div class="answer-card"><p class="eyebrow">Odpovídá hráč 1</p><h1 id="answerTitle">Má postava tmavé vlasy?</h1><p>Podívej se na svoji tajnou postavu a dej pravdivou odpověď. Poté zařízení zase předej hráči 2.</p><div class="answer-actions"><button class="answer yes" id="yesButton" type="button">Ano</button><button class="answer no" id="noButton" type="button">Ne</button></div></div>
+        <div class="answer-card"><p class="eyebrow">Teď odpovídá hráč 1</p><h1 id="answerTitle">Má postava krátké vlasy?</h1><p>Převezmi zařízení a zobraz pravdivou odpověď. Potom ho vrať hráči 2.</p><button class="primary-button" id="revealAnswerButton" type="button">Zobrazit odpověď</button><div class="answer-result hidden" id="answerResult" aria-live="polite"></div><button class="secondary-button hidden" id="returnToBoardButton" type="button">Předat hráči 2 a pokračovat</button></div>
       </section>
 
       <section class="screen guess-screen" id="guessScreen" aria-labelledby="guessTitle">
