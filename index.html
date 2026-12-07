@@ -1,0 +1,81 @@
+Warning: fileText was declared with const; use let for reassignable variables.
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7043d8" />
+    <title>Hádej kdo? — první prototyp</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Začít novou hru">Hádej <span>kdo?</span></a>
+        <p class="round-status" id="roundStatus">Hra pro dva u jednoho zařízení</p>
+        <button class="text-button" id="restartButton" type="button">Nová hra</button>
+      </header>
+
+      <section class="screen intro-screen active" id="introScreen" aria-labelledby="introTitle">
+        <div class="intro-copy">
+          <p class="eyebrow">První nástřel · klasická hra na otázky</p>
+          <h1 id="introTitle">Uhádneš, koho si soupeř vybral?</h1>
+          <p>Vyber tajnou postavu, předej zařízení druhému hráči a vyřaďuj karty podle odpovědí ano/ne.</p>
+          <button class="primary-button" id="startButton" type="button">Začít hru <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="bubble bubble-pink"></div><div class="bubble bubble-yellow"></div><div class="bubble bubble-blue"></div>
+          <div class="showcase-card"><div class="avatar avatar-random avatar-large"></div><span>?</span></div>
+        </div>
+      </section>
+
+      <section class="screen choose-screen" id="chooseScreen" aria-labelledby="chooseTitle">
+        <div class="screen-heading"><p class="eyebrow">Krok 1 z 2</p><h1 id="chooseTitle">Hráč 1, zvol tajnou postavu</h1><p>Zapamatuj si ji. Druhý hráč ji nesmí vidět.</p></div>
+        <div class="character-grid choose-grid" id="secretGrid"></div>
+        <button class="primary-button hidden" id="passButton" type="button">Mám vybráno, předat zařízení <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="screen pass-screen" id="passScreen" aria-labelledby="passTitle">
+        <div class="pass-card"><p class="eyebrow">Tajná volba je schovaná</p><h1 id="passTitle">Teď je řada na hráči 2</h1><p>Podej zařízení soupeři. Jeho úkolem je odhalit vybranou postavu pomocí chytrých otázek.</p><button class="primary-button" id="openBoardButton" type="button">Jsem hráč 2, ukázat herní plán</button></div>
+      </section>
+
+      <section class="screen game-screen" id="gameScreen" aria-labelledby="gameTitle">
+        <div class="game-header">
+          <div><p class="eyebrow">Krok 2 z 2</p><h1 id="gameTitle">Hráč 2 vyšetřuje</h1></div>
+          <div class="counter"><strong id="remainingCount">12</strong><span>postav ve hře</span></div>
+        </div>
+        <div class="game-layout">
+          <aside class="question-panel" aria-label="Ovládání hry">
+            <div class="instruction"><span>1</span><p><strong>Vyber otázku.</strong><br />Ptej se pouze na jednu vlastnost najednou.</p></div>
+            <label for="questionSelect">Tvoje otázka</label>
+            <select id="questionSelect">
+              <option value="hair">Má postava tmavé vlasy?</option>
+              <option value="glasses">Má postava brýle?</option>
+              <option value="earrings">Má postava náušnice?</option>
+              <option value="beard">Má postava vousy?</option>
+              <option value="accessory">Má nějaký doplněk?</option>
+              <option value="skin">Má tmavší odstín pleti?</option>
+            </select>
+            <button class="secondary-button" id="askButton" type="button">Zeptat se hráče 1</button>
+            <div class="instruction"><span>2</span><p><strong>Zaklop karty.</strong><br />Klikni na postavu, která už nemůže být správně.</p></div>
+            <button class="guess-button" id="guessButton" type="button">Chci hádat jméno</button>
+          </aside>
+          <div class="board-wrap"><div class="character-grid game-grid" id="boardGrid" aria-live="polite"></div></div>
+        </div>
+      </section>
+
+      <section class="screen answer-screen" id="answerScreen" aria-labelledby="answerTitle">
+        <div class="answer-card"><p class="eyebrow">Odpovídá hráč 1</p><h1 id="answerTitle">Má postava tmavé vlasy?</h1><p>Podívej se na svoji tajnou postavu a dej pravdivou odpověď. Poté zařízení zase předej hráči 2.</p><div class="answer-actions"><button class="answer yes" id="yesButton" type="button">Ano</button><button class="answer no" id="noButton" type="button">Ne</button></div></div>
+      </section>
+
+      <section class="screen guess-screen" id="guessScreen" aria-labelledby="guessTitle">
+        <div class="guess-card"><p class="eyebrow">Rozhodující okamžik</p><h1 id="guessTitle">Koho tipuješ?</h1><p>Vyber jednu postavu. Špatný tip znamená konec tohoto kola.</p><div class="character-grid guess-grid" id="guessGrid"></div><button class="text-button" id="backToBoard" type="button">← Ještě nechci hádat</button></div>
+      </section>
+
+      <section class="screen result-screen" id="resultScreen" aria-live="polite">
+        <div class="result-card"><div id="resultEmoji" class="result-emoji">🎉</div><p class="eyebrow" id="resultKicker">Správně!</p><h1 id="resultTitle">Skvělý odhad.</h1><p id="resultText"></p><div id="revealedCharacter" class="revealed-character"></div><button class="primary-button" id="playAgainButton" type="button">Hrát znovu</button></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
