@@ -6,10 +6,11 @@ Digitální obdoba deskové hry. Aktuální prototyp používá 24 očíslovaný
 
 ## Co je hotové v prototypu
 
-- výběr a skrytí tajného pole;
+- postupný výběr a skrytí tajného pole oběma hráči;
 - sada 24 prázdných polí připravených pro postavy;
-- ruční vyřazování polí, tipování a vyhodnocení kola;
-- nové logo a vizuální styl pro počítač i telefon.
+- sedm okruhů otázek s ikonami;
+- samostatné vyřazování polí, střídání tahů, tipování a vyhodnocení;
+- nové logo se siluetou a vizuální styl pro počítač i telefon.
 
 ---
 
