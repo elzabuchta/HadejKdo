@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap");
 
 :root {
   --ink: #08090d;
@@ -11,7 +11,7 @@
 
 body {
   color: #000;
-  font-family: "Fredoka", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  font-family: "Montserrat", "Arial", system-ui, sans-serif;
 }
 
 .app-shell {
@@ -485,7 +485,7 @@ body:not([data-screen="introScreen"]):not(.utility-page) .topbar .text-button {
     font-size: 1.35rem;
   }
 
-  .intro-copy .intro-description {
+  .intro-screen .intro-copy > .intro-description {
     font-size: 1rem;
   }
 
@@ -522,5 +522,332 @@ body:not([data-screen="introScreen"]):not(.utility-page) .topbar .text-button {
   .rail-link span,
   .intro-start {
     transition: none;
+  }
+}
+
+/* Směr nové verze: výrazný typografický úvod a prázdná herní pole. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+
+.brand span,
+body[data-screen="introScreen"] .brand,
+body[data-screen="introScreen"] .brand span,
+.utility-page .brand,
+.utility-page .brand span {
+  color: #fff;
+}
+
+.brand-mark {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+body[data-screen="introScreen"] {
+  background: #fa3b59;
+}
+
+body[data-screen="introScreen"] .app-shell {
+  background:
+    radial-gradient(ellipse at 49% 0%, rgba(255, 158, 33, .85), transparent 49%),
+    radial-gradient(ellipse at 50% 108%, rgba(222, 29, 130, .72), transparent 48%),
+    linear-gradient(155deg, #ff7b1d 0%, #ff5238 52%, #f32975 100%);
+}
+
+.screen.intro-screen {
+  justify-content: center;
+  text-align: center;
+}
+
+.intro-copy {
+  width: min(810px, 100%);
+  margin-inline: auto;
+  padding: 3rem 0 4rem;
+  text-align: center;
+}
+
+.intro-mark {
+  display: block;
+  width: clamp(75px, 9vw, 110px);
+  height: auto;
+  margin: 0 auto 1.25rem;
+}
+
+.intro-copy h1 {
+  margin: 0 0 1.25rem;
+  color: #fff;
+  font-size: clamp(4.2rem, 8.3vw, 8rem);
+  font-weight: 900;
+  line-height: .96;
+  letter-spacing: -.065em;
+}
+
+.intro-screen .intro-copy > .intro-description {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #fff;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.52;
+}
+
+.intro-start {
+  min-width: 210px;
+  justify-content: center;
+  gap: 1.7rem;
+  margin: 2rem auto 0;
+  color: #fff;
+  background: #11102a;
+  box-shadow: 0 7px 0 rgba(17, 16, 42, .5);
+  font-weight: 800;
+}
+
+.intro-rail {
+  top: 1.5rem;
+}
+
+.rail-link {
+  color: #fff;
+  background: rgba(255, 255, 255, .13);
+  border-color: #fff;
+  box-shadow: none;
+}
+
+.rail-link:hover,
+.rail-link:focus-visible {
+  background: rgba(255, 255, 255, .25);
+  box-shadow: none;
+}
+
+.rail-link span {
+  color: #fff;
+  background: #11102a;
+}
+
+body:not([data-screen="introScreen"]):not(.utility-page) {
+  background: #6735ce;
+}
+
+body:not([data-screen="introScreen"]):not(.utility-page) .app-shell {
+  background:
+    radial-gradient(ellipse at 5% 0%, rgba(221, 78, 238, .88), transparent 45%),
+    radial-gradient(ellipse at 90% 94%, rgba(55, 62, 194, .75), transparent 50%),
+    linear-gradient(145deg, #bb44db 0%, #8138d7 53%, #4d48c9 100%);
+}
+
+.screen-heading,
+.game-header {
+  text-align: center;
+}
+
+.screen-heading {
+  margin-inline: auto;
+}
+
+.screen-heading h1,
+.game-header h1,
+.pass-card h1,
+.guess-card h1,
+.result-card h1 {
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+
+.screen-heading > p:last-child {
+  color: #fff;
+  font-weight: 600;
+}
+
+.game-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .9rem;
+}
+
+.counter {
+  color: #fff;
+  font-weight: 600;
+}
+
+.counter strong {
+  width: 48px;
+  background: rgba(17, 16, 42, .65);
+}
+
+.game-hint {
+  margin: 1.2rem auto 1.8rem;
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+}
+
+.character-grid.choose-grid,
+.character-grid.game-grid,
+.character-grid.guess-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 1120px;
+  margin: 2rem auto;
+}
+
+.character-card.blank-card {
+  min-height: 138px;
+  border: 2px solid rgba(255, 255, 255, .88);
+  border-radius: 16px;
+  color: #fff;
+  background: rgba(255, 255, 255, .12);
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+}
+
+.character-card.blank-card:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, .23);
+}
+
+.choose-grid .character-card.blank-card.selected {
+  border-color: #fff;
+  background: rgba(255, 255, 255, .32);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .5);
+}
+
+.character-card.blank-card.closed {
+  opacity: .46;
+  background: rgba(17, 16, 42, .3);
+}
+
+.character-card.blank-card.closed::after {
+  color: #fff;
+  font-size: 4.4rem;
+}
+
+.slot-number {
+  position: absolute;
+  left: 14px;
+  bottom: 11px;
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+
+.choose-screen #passButton {
+  display: block;
+  margin: 1.5rem auto 0;
+}
+
+.choose-screen #passButton.hidden {
+  display: none;
+}
+
+.game-screen .guess-button {
+  display: block;
+  width: auto;
+  min-width: 205px;
+  margin: 1.7rem auto 0;
+  border: 2px solid #fff;
+  color: #fff;
+  background: #11102a;
+}
+
+.guess-card .character-grid.guess-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-height: 390px;
+  overflow: auto;
+  margin-top: 1.5rem;
+}
+
+.guess-card .character-card.blank-card {
+  min-height: 110px;
+  border-color: #11102a;
+  color: #11102a;
+  background: #f0ebfb;
+}
+
+.guess-card .character-card.blank-card:hover {
+  background: #e2d5fa;
+}
+
+.guess-card .slot-number {
+  color: #11102a;
+}
+
+.guess-empty {
+  color: #000;
+}
+
+.revealed-number {
+  display: grid;
+  width: 115px;
+  height: 125px;
+  place-items: center;
+  border: 3px solid #11102a;
+  border-radius: 18px;
+  color: #11102a;
+  background: #f0ebfb;
+  font-size: 2.8rem;
+  font-weight: 800;
+}
+
+.utility-page {
+  background: linear-gradient(150deg, #ff7b1d, #ff5238 54%, #f32975);
+}
+
+@media (max-width: 900px) {
+  .character-grid.choose-grid,
+  .character-grid.game-grid,
+  .character-grid.guess-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .screen.intro-screen {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  .intro-copy {
+    padding: 9rem 0 2rem;
+  }
+
+  .intro-copy h1 {
+    font-size: clamp(3.1rem, 12vw, 5rem);
+  }
+
+  .intro-copy .intro-description {
+    font-size: 1rem;
+  }
+
+  .intro-mark {
+    width: 78px;
+  }
+
+  .brand-mark {
+    width: 31px;
+    height: 31px;
+  }
+
+  .character-grid.choose-grid,
+  .character-grid.game-grid,
+  .character-grid.guess-grid,
+  .guess-card .character-grid.guess-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .character-card.blank-card {
+    min-height: 112px;
+  }
+
+  .guess-card .character-card.blank-card {
+    min-height: 94px;
   }
 }
