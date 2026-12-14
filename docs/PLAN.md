@@ -1,17 +1,15 @@
-Warning: fileText was declared with const; use let for reassignable variables.
 # Hádej kdo? — plán od prvního prototypu k plné hře
 
 ## Cíl první verze
 
-Digitální obdoba deskové hry pro **dva lidi u jednoho zařízení**. Jeden hráč tajně zvolí postavu, druhý se ptá na otázky ano/ne, zavírá nevyhovující karty a pokusí se ji uhodnout. Záměrně ještě neobsahuje účty, online místnost ani rozpoznávání fotografií.
+Digitální obdoba deskové hry. Aktuální prototyp používá 24 očíslovaných prázdných polí. Postavy a otázky navázané na jejich vlastnosti doplníme po dodání podkladů. Záměrně ještě neobsahuje účty, online místnost ani rozpoznávání fotografií.
 
 ## Co je hotové v prototypu
 
-- výběr a skrytí tajné postavy;
-- sada 12 postav s odlišnými rysy;
-- otázky na vlasy, odstín pleti, brýle, náušnice, vousy a doplňky;
-- zaklápění karet, hádání a vyhodnocení kola;
-- vlastní vizuální styl pro počítač i telefon.
+- výběr a skrytí tajného pole;
+- sada 24 prázdných polí připravených pro postavy;
+- ruční vyřazování polí, tipování a vyhodnocení kola;
+- nové logo a vizuální styl pro počítač i telefon.
 
 ---
 
@@ -21,7 +19,7 @@ Digitální obdoba deskové hry pro **dva lidi u jednoho zařízení**. Jeden hr
 |---|---|---|---|---|
 | 0. Herní zadání | Jednostránkové rozhodnutí o první verzi | Rozhodni: věk hráčů, jazyk, zda je cílem rodinná hra, a co má být „výhra“ | Převedu rozhodnutí na konkrétní pravidla a seznam úkolů | Než se mění kód — změna pravidel později prodražuje práci |
 | 1. Vizuální směr | Moodboard a jednoduché obrazovky | Vyber náladu: veselá / elegantní / retro; řekni, zda postavy mají být kreslené či z fotek | Navrhnu 2–3 směry obrazovek a zapracují se vybrané prvky | Ty schvaluješ směr, barvy, velikost textu a charakter postav |
-| 2. Minimum hry | Hratelné kolo na jednom zařízení | Ověř, že pravidla odpovídají deskové hře | Doplním herní logiku, přístupnost, stav hry a testy | Zahraj 3 kola s někým dalším; piš si každé zmatení nebo zdržení |
+| 2. Minimum hry | Hratelné kolo s prázdnými poli | Ověř, že pravidla odpovídají deskové hře | Doplním herní logiku, přístupnost, stav hry a testy | Zahraj 3 kola s někým dalším; piš si každé zmatení nebo zdržení |
 | 3. Obsah | Větší kvalitní sada postav a otázek | Dodáš/odsouhlasíš jména, tematické sady a hranice citlivých rysů | Vytvořím datovou strukturu, filtry a obrazovku volby sady | Před zveřejněním odsouhlasíš rozmanitost postav, texty a licence obrázků |
 | 4. Vyladění zážitku | Animace, zvuk, nápověda a mobilní verze | Vyber, jestli zvuky a animace chceš spíše jemné, nebo hravé | Přidám pouze odsouhlasené efekty a ověřím ovládání myší i dotykem | Vyzkoušej na vlastním telefonu; zkontroluj hlasitost a čitelnost |
 | 5. Online hra | Místnost s kódem pro dva hráče | Rozhodni, zda se hráči mohou přihlašovat a kdo hradí provoz | Navrhnu bezpečné místnosti, synchronizaci tahů a nasazení | Před implementací schvaluješ způsob přihlášení, sdílení dat a rozpočet |
@@ -37,7 +35,7 @@ Digitální obdoba deskové hry pro **dva lidi u jednoho zařízení**. Jeden hr
 
 ## Kontrolní body pro tebe
 
-- **Po prototypu:** umí dva noví hráči odehrát kolo bez vysvětlování? Je zřejmé, kdo má právě zařízení?
+- **Po prototypu:** dá se odehrát kolo bez vysvětlování? Je zřejmé, kdo pokračuje?
 - **Před více postavami:** jsou otázky férové, srozumitelné a postavy rozmanité, ale nezesměšňující?
 - **Před animacemi:** pomáhají orientaci, nebo jen zdržují? Vypadají dobře i při vypnutém zvuku?
 - **Před online režimem:** rozumíš tomu, co se ukládá, kdo má odkaz do místnosti a jak se hra ukončí?
@@ -61,4 +59,4 @@ V Codexu vybírej model, který ve svém výběru skutečně vidíš; dostupnost
 
 ## Doporučené další zadání
 
-„Zahraj si v prohlížeči tři kola prototypu Hádej kdo? a uprav pouze místa, kde není jasné, kdo má zařízení předat nebo co má hráč udělat dál. Nic dalšího neměň.“
+„Doplň do 24 prázdných polí dodané postavy. Přidej k nim vlastnosti pro otázky a ověř, že se podle odpovědí správně vyřazují karty.“
