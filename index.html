@@ -3,9 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#7043d8" />
-    <title>Hádej kdo? — první prototyp</title>
+    <meta name="theme-color" content="#ff9a37" />
+    <meta name="description" content="Hádej kdo? Klasická hra na otázky v nové, barevné podobě pro dva hráče u jednoho zařízení." />
+    <title>Hádej kdo? — hra pro dva</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="intro.css" />
     <style>
       .avatar .hair-side { position:absolute; z-index:1; top:19px; width:15px; height:18px; background:var(--hair); }
       .avatar .hair-left { left:0; border-radius:0 0 7px 0; }
@@ -19,25 +21,75 @@
       .last-answer { margin:.9rem 0 0; color:#5331aa; font-size:.9rem; font-weight:800; }
     </style>
   </head>
-  <body>
+  <body data-screen="introScreen">
     <main class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="Začít novou hru">Hádej <span>kdo?</span></a>
+        <a class="brand" href="index.html" aria-label="Zpět na úvodní stránku">Hádej <span>kdo?</span></a>
         <p class="round-status" id="roundStatus">Hra pro dva u jednoho zařízení</p>
         <button class="text-button" id="restartButton" type="button">Nová hra</button>
       </header>
 
       <section class="screen intro-screen active" id="introScreen" aria-labelledby="introTitle">
         <div class="intro-copy">
-          <p class="eyebrow">První nástřel · klasická hra na otázky</p>
-          <h1 id="introTitle">Uhádneš, koho si soupeř vybral?</h1>
-          <p>Vyber tajnou postavu, předej zařízení druhému hráči a vyřaďuj karty podle odpovědí ano/ne.</p>
-          <button class="primary-button" id="startButton" type="button">Začít hru <span aria-hidden="true">→</span></button>
+          <p class="eyebrow intro-eyebrow"><span aria-hidden="true">✳</span> Klasika v nových barvách</p>
+          <h1 id="introTitle">Hádej <span>kdo?</span></h1>
+          <p class="intro-tagline">Malá otázka. Velké odhalení.</p>
+          <p class="intro-description">Vyberte tajnou postavu, ptejte se na její vlastnosti a postupně odkrývejte odpověď. Oblíbená hra od stolu, teď i na obrazovce.</p>
+          <div class="intro-actions">
+            <button class="primary-button intro-start" id="startButton" type="button">Začít hrát <span aria-hidden="true">↗</span></button>
+            <span class="intro-note">Pro dva hráče · jedno zařízení</span>
+          </div>
         </div>
         <div class="intro-art" aria-hidden="true">
-          <div class="bubble bubble-pink"></div><div class="bubble bubble-yellow"></div><div class="bubble bubble-blue"></div>
-          <div class="showcase-card"><div class="avatar avatar-random avatar-large"></div><span>?</span></div>
+          <svg class="intro-characters" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg" role="img">
+            <defs>
+              <linearGradient id="yellowMascot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdc3f"/><stop offset="1" stop-color="#ff9a00"/></linearGradient>
+              <linearGradient id="greenMascot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7f550"/><stop offset="1" stop-color="#27ca55"/></linearGradient>
+              <linearGradient id="pinkMascot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff75ef"/><stop offset="1" stop-color="#edb6ff"/></linearGradient>
+              <linearGradient id="magentaMascot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5ddb"/><stop offset="1" stop-color="#c731df"/></linearGradient>
+              <linearGradient id="blueMascot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a8bff"/><stop offset="1" stop-color="#0057e9"/></linearGradient>
+              <filter id="mascotShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#ad3a15" flood-opacity=".2"/></filter>
+            </defs>
+            <g filter="url(#mascotShadow)">
+              <path d="M65 254 Q63 224 87 213 Q103 205 119 213 Q132 184 158 187 Q178 187 191 206 Q215 186 238 202 Q252 213 254 234 L269 523 L79 523 Z" fill="url(#yellowMascot)"/>
+              <path d="M231 282 Q224 249 251 237 Q269 228 284 241 Q296 216 321 216 Q340 216 351 234 Q375 220 392 239 Q412 256 410 286 L427 523 L235 523 Z" fill="url(#greenMascot)"/>
+              <path d="M420 181 Q414 147 445 136 Q462 129 477 142 Q489 110 519 110 Q539 110 549 129 Q579 112 598 137 Q611 153 609 178 L622 523 L433 523 Z" fill="url(#pinkMascot)"/>
+              <path d="M210 390 Q209 352 239 340 Q260 331 279 347 Q294 322 322 326 Q347 329 360 351 Q383 345 400 367 Q409 378 409 396 L423 523 L218 523 Z" fill="url(#magentaMascot)"/>
+              <path d="M359 417 Q356 381 386 369 Q409 359 427 378 Q439 351 467 351 Q489 351 501 371 Q528 356 547 377 Q557 388 557 413 L571 523 L369 523 Z" fill="url(#blueMascot)"/>
+            </g>
+            <g fill="#fff" stroke="#17203d" stroke-width="3">
+              <ellipse cx="128" cy="296" rx="13" ry="15"/><ellipse cx="174" cy="291" rx="13" ry="15"/>
+              <ellipse cx="298" cy="318" rx="12" ry="14"/><ellipse cx="340" cy="314" rx="12" ry="14"/>
+              <ellipse cx="494" cy="228" rx="12" ry="14"/><ellipse cx="538" cy="223" rx="12" ry="14"/>
+              <ellipse cx="278" cy="412" rx="12" ry="14"/><ellipse cx="322" cy="409" rx="12" ry="14"/>
+              <ellipse cx="425" cy="441" rx="12" ry="14"/><ellipse cx="470" cy="437" rx="12" ry="14"/>
+            </g>
+            <g fill="#17203d">
+              <circle cx="132" cy="299" r="6"/><circle cx="178" cy="294" r="6"/>
+              <circle cx="301" cy="321" r="6"/><circle cx="343" cy="317" r="6"/>
+              <circle cx="497" cy="231" r="6"/><circle cx="541" cy="226" r="6"/>
+              <circle cx="281" cy="415" r="6"/><circle cx="325" cy="412" r="6"/>
+              <circle cx="428" cy="444" r="6"/><circle cx="473" cy="440" r="6"/>
+            </g>
+            <g fill="none" stroke="#17203d" stroke-width="5" stroke-linecap="round">
+              <path d="M140 336 Q156 351 177 332"/><path d="M304 354 Q321 370 339 351"/>
+              <path d="M501 265 Q520 279 538 261"/><path d="M286 448 Q303 463 321 446"/>
+              <path d="M431 478 Q449 495 469 474"/>
+            </g>
+            <path d="M126 358 L137 377 L150 359 Z M164 356 L177 376 L188 356 Z" fill="#17203d"/>
+            <path d="M76 522 H620" stroke="#17203d" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/>
+          </svg>
         </div>
+        <aside class="intro-rail" aria-label="Další stránky">
+          <a class="rail-link" href="settings.html" aria-label="Otevřít nastavení">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="none"><path d="M20 5h8l1.5 5.2 4.1 1.7 4.8-2.6 5.6 5.6-2.6 4.8 1.7 4.1L48 25v8l-5.2 1.5-1.7 4.1 2.6 4.8-5.6 5.6-4.8-2.6-4.1 1.7L28 53h-8l-1.5-5.2-4.1-1.7-4.8 2.6L4 43.1l2.6-4.8-1.7-4.1L0 33v-8l5.2-1.5 1.7-4.1-2.6-4.8L9.9 9l4.8 2.6 4.1-1.7L20 5Z" transform="translate(0 -5) scale(1 .9)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="2.5"/></svg>
+            <span>Nastavení</span>
+          </a>
+          <a class="rail-link" href="rules.html" aria-label="Otevřít pravidla hry">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="none"><path d="M5 10 18 6l12 4 13-4v31l-13 4-12-4-13 4V10Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 6v31M30 10v31" stroke="currentColor" stroke-width="2.5"/><path d="M12 17c0 3 2 4 4 6m5 1c2 2 4 2 6 0m5-2 5 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="11" cy="16" r="2.5" fill="currentColor"/><path d="m37 27 1.5 3.5L42 32l-3.5 1.5L37 37l-1.5-3.5L32 32l3.5-1.5L37 27Z" fill="currentColor"/></svg>
+            <span>Pravidla</span>
+          </a>
+        </aside>
       </section>
 
       <section class="screen choose-screen" id="chooseScreen" aria-labelledby="chooseTitle">
