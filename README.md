@@ -1,17 +1,19 @@
-# Hádej kdo? — první prototyp
+# Hádej kdo?
 
-Jednoduchý digitální prototyp klasické hry pro dva hráče u jednoho zařízení.
+Digitální prototyp klasické hry s 24 prázdnými poli připravenými na nové postavy.
 
 ## Jak ho spustit
 
-Otevři soubor `index.html` v prohlížeči. Projekt nemá žádné závislosti ani instalaci.
+Otevři soubor `index.html` v prohlížeči nebo [veřejnou verzi hry](https://elzabuchta.github.io/HadejKdo/). Projekt nemá žádné instalační závislosti.
 
 ## Co už umí
 
-- hráč 1 vybere tajnou postavu a bezpečně předá zařízení;
-- hráč 2 vyřazuje karty kliknutím a ptá se na základní vlastnosti;
-- hráč 1 odpoví ano/ne;
-- hráč 2 hádá postavu a aplikace vyhodnotí kolo;
-- 12 originálních ilustrovaných postav, ovladatelné také na mobilu.
+- výběr a skrytí tajného pole;
+- 24 prázdných očíslovaných polí pro budoucí postavy;
+- ruční vyřazování polí kliknutím;
+- tipnutí čísla a vyhodnocení kola;
+- rozhraní pro počítač i telefon.
+
+Vlastnosti postav a automatické otázky doplníme po dodání nových postav.
 
 Další postup, rozhodnutí pro zadání a kontrolní body jsou v [plánu vývoje](docs/PLAN.md).
