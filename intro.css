@@ -682,7 +682,7 @@ body:not([data-screen="introScreen"]):not(.utility-page) .app-shell {
 }
 
 .game-hint {
-  margin: 1.2rem auto 1.8rem;
+  margin: .25rem auto .9rem;
   color: #fff;
   font-weight: 600;
   text-align: center;
@@ -857,26 +857,35 @@ body:not([data-screen="introScreen"]):not(.utility-page) .app-shell {
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
   max-width: 1120px;
-  margin: 1.4rem auto 0;
+  margin: .8rem auto 0;
 }
 
 .category-button {
+  --icon-color: #fff;
   display: flex;
   min-width: 0;
-  min-height: 92px;
+  min-height: 114px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: .45rem;
-  padding: .8rem .35rem;
+  gap: .55rem;
+  padding: .9rem .35rem;
   border: 2px solid rgba(255, 255, 255, .9);
   border-radius: 16px;
   color: #fff;
   background: rgba(255, 255, 255, .13);
   font-weight: 700;
   text-align: center;
-  transition: background .18s ease, transform .18s ease;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
+
+.category-button[data-category="gender"] { --icon-color: #ffe66d; }
+.category-button[data-category="skin"] { --icon-color: #ffd5ab; }
+.category-button[data-category="hairLength"] { --icon-color: #77f0ff; }
+.category-button[data-category="hairColor"] { --icon-color: #ffad69; }
+.category-button[data-category="eyes"] { --icon-color: #b6fa80; }
+.category-button[data-category="accessories"] { --icon-color: #ffaddd; }
+.category-button[data-category="beard"] { --icon-color: #ffcb89; }
 
 .category-button:hover,
 .category-button:focus-visible {
@@ -885,19 +894,20 @@ body:not([data-screen="introScreen"]):not(.utility-page) .app-shell {
 }
 
 .category-button.selected {
-  border-color: #fff;
-  color: #2a1667;
-  background: #fff;
+  border-color: var(--icon-color);
+  color: #fff;
+  background: rgba(17, 16, 42, .65);
 }
 
 .category-button svg {
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   flex: none;
+  color: var(--icon-color);
 }
 
 .category-button span {
-  font-size: .73rem;
+  font-size: .8rem;
   line-height: 1.15;
 }
 
@@ -955,17 +965,17 @@ body:not([data-screen="introScreen"]):not(.utility-page) .app-shell {
   }
 
   .category-button {
-    min-height: 82px;
+    min-height: 100px;
     padding: .55rem .2rem;
   }
 
   .category-button svg {
-    width: 25px;
-    height: 25px;
+    width: 38px;
+    height: 38px;
   }
 
   .category-button span {
-    font-size: .62rem;
+    font-size: .68rem;
   }
 }
 

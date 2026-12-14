@@ -7,7 +7,7 @@
     <meta name="description" content="Hádej kdo? Barevná digitální hra s 24 kartami." />
     <title>Hádej kdo? — hra</title>
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="intro.css?v=two-secrets-v1" />
+    <link rel="stylesheet" href="intro.css?v=question-icons-v2" />
   </head>
   <body data-screen="introScreen">
     <main class="app-shell">
@@ -58,6 +58,7 @@
           </div>
           <div class="counter"><strong id="remainingCount">24</strong><span>polí ve hře</span></div>
         </div>
+        <div class="character-grid game-grid" id="boardGrid" aria-live="polite"></div>
         <p class="game-hint">Vyber okruh otázky. Po odpovědi vyřaď neodpovídající pole kliknutím.</p>
         <div class="question-categories" id="categoryGrid" role="group" aria-label="Okruhy otázek">
           <button class="category-button" type="button" data-category="gender" aria-pressed="false">
@@ -65,7 +66,11 @@
             <span>Pohlaví</span>
           </button>
           <button class="category-button" type="button" data-category="skin" aria-pressed="false">
-            <svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 8h18M5 14h18M5 20h18"/><circle cx="8" cy="8" r="2" fill="currentColor"/><circle cx="14" cy="14" r="2" fill="currentColor"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg>
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="none">
+              <defs><clipPath id="skin-head"><path d="M24 3C15.2 3 9 9.7 9 18.5V26c0 3 1.8 5.2 3.5 6.5C14.3 39.5 18.5 44 24 44s9.7-4.5 11.5-11.5C37.2 31.2 39 29 39 26v-7.5C39 9.7 32.8 3 24 3Z"/></clipPath></defs>
+              <g clip-path="url(#skin-head)"><path fill="#ffd5ab" d="M8 2h11v44H8z"/><path fill="#c58458" d="M19 2h10v44H19z"/><path fill="#70413b" d="M29 2h11v44H29z"/><path d="M19 4v39M29 4v39" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/></g>
+              <path d="M24 3C15.2 3 9 9.7 9 18.5V26c0 3 1.8 5.2 3.5 6.5C14.3 39.5 18.5 44 24 44s9.7-4.5 11.5-11.5C37.2 31.2 39 29 39 26v-7.5C39 9.7 32.8 3 24 3Z" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/>
+            </svg>
             <span>Barva pleti</span>
           </button>
           <button class="category-button" type="button" data-category="hairLength" aria-pressed="false">
@@ -90,7 +95,6 @@
           </button>
         </div>
         <p class="category-prompt" id="categoryPrompt" aria-live="polite">Vyber kategorii otázky.</p>
-        <div class="character-grid game-grid" id="boardGrid" aria-live="polite"></div>
         <div class="game-actions">
           <button class="guess-button" id="guessButton" type="button">Tipnout pole</button>
           <button class="turn-button" id="switchTurnButton" type="button">Předat tah hráči 2</button>
