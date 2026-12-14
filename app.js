@@ -38,6 +38,7 @@ const state = { secret: null, eliminated: new Set(), manuallyClosed: new Set(), 
 
 function showScreen(id) {
   screens.forEach((screen) => screen.classList.toggle('active', screen.id === id));
+  document.body.dataset.screen = id;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
